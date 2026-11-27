@@ -73,10 +73,10 @@ a { color: var(--teal); }
 
 .grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 16px; align-items: start; }
 .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; }
-.panel h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin: 0 0 14px; display: flex; gap: 10px; align-items: baseline; }
-.panel h2 small { text-transform: none; letter-spacing: 0; font-size: 12px; }
-.panel h2 small.ok { color: var(--ok); }
-.panel h2 small.bad { color: var(--bad); }
+.panel > h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin: 0 0 14px; display: flex; gap: 10px; align-items: baseline; }
+.panel > h2 small { text-transform: none; letter-spacing: 0; font-size: 12px; }
+.panel > h2 small.ok { color: var(--ok); }
+.panel > h2 small.bad { color: var(--bad); }
 
 .agents { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; margin-top: 16px; }
 .agent { border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; background: var(--panel-2); transition: border-color 0.3s, background 0.3s; }

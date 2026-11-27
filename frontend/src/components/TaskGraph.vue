@@ -35,7 +35,7 @@ const layout = computed(() => {
   const edges = props.tasks.flatMap((t) =>
     (t.depends_on ?? []).filter((d) => nodes[d]).map((d) => ({ from: nodes[d], to: nodes[t.id], key: `${d}-${t.id}` })),
   )
-  const width = (Math.max(0, ...Object.keys(cols).map(Number)) + 1) * COL_W
+  const width = Math.max(0, ...Object.keys(cols).map(Number)) * COL_W + NODE_W + 16
   return { nodes: Object.values(nodes), edges, width, height }
 })
 
@@ -49,7 +49,7 @@ const path = (e) => {
 
 <template>
   <div class="graph-scroll">
-    <svg :width="layout.width" :height="layout.height" :viewBox="`0 0 ${layout.width} ${layout.height}`" role="img" aria-label="Task dependency graph">
+    <svg :viewBox="`0 0 ${layout.width} ${layout.height}`" :style="{ maxWidth: `${layout.width}px` }" class="graph-svg" role="img" aria-label="Task dependency graph">
       <path v-for="e in layout.edges" :key="e.key" :d="path(e)" :class="['edge', `edge-${e.to.status}`]" />
       <g v-for="n in layout.nodes" :key="n.id" :transform="`translate(${n.x},${n.y})`" :class="['node', `node-${n.status}`, `role-${n.role}`]">
         <rect :width="NODE_W" :height="NODE_H" rx="12" />
@@ -62,7 +62,9 @@ const path = (e) => {
 </template>
 
 <style scoped>
-.graph-scroll { overflow-x: auto; padding: 4px 0; }
+.graph-scroll { padding: 4px 0; }
+/* Scale the graph down to fit the panel instead of clipping it */
+.graph-svg { display: block; width: 100%; height: auto; overflow: visible; }
 .edge { fill: none; stroke: var(--line); stroke-width: 2; transition: stroke 0.4s; }
 .edge-running { stroke: var(--accent); stroke-dasharray: 6 6; animation: flow 0.8s linear infinite; }
 .edge-done { stroke: var(--ok-dim); }
