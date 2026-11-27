@@ -32,7 +32,7 @@ class GeminiLLM:
         self._key = api_key
         self.model = model or os.environ.get("OMNIAGENT_MODEL", "gemini-2.5-flash")
         # Separate quota: used when the main model is rate-limited.
-        self.fallback = os.environ.get("OMNIAGENT_FALLBACK_MODEL", "gemini-2.5-flash-lite")
+        self.fallback = os.environ.get("OMNIAGENT_FALLBACK_MODEL", "gemini-flash-lite-latest")
         self.name = f"Gemini ({self.model})"
 
     async def complete(self, system: str, prompt: str, *, json_mode: bool = False) -> str:

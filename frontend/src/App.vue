@@ -3,6 +3,7 @@ import { computed, onMounted, reactive, ref } from 'vue'
 import { marked } from 'marked'
 import DOMPurify from 'dompurify'
 import TaskGraph from './components/TaskGraph.vue'
+import HowItWorks from './components/HowItWorks.vue'
 
 const EXAMPLES = [
   'Plan the launch of a student hackathon with 200 participants',
@@ -109,9 +110,12 @@ async function start() {
           <small>Multi-agent orchestration</small>
         </div>
       </div>
-      <span v-if="health" :class="['engine', health.live ? 'live' : 'demo']">
-        <span class="pip"></span>{{ health.live ? health.engine : 'Demo mode · add GEMINI_API_KEY for live agents' }}
-      </span>
+      <div class="top-actions">
+        <span v-if="health" :class="['engine', health.live ? 'live' : 'demo']">
+          <span class="pip"></span>{{ health.live ? health.engine : 'Demo mode · add GEMINI_API_KEY for live agents' }}
+        </span>
+        <HowItWorks :live="Boolean(health?.live)" />
+      </div>
     </header>
 
     <section class="hero">

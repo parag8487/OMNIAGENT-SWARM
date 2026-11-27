@@ -66,7 +66,7 @@ docker run -p 8000:8000 -e GEMINI_API_KEY=... omniagent-swarm   # http://localho
 |---|---|---|
 | `GEMINI_API_KEY` | (unset: demo mode) | Google Gemini API key |
 | `OMNIAGENT_MODEL` | `gemini-2.5-flash` | Main model |
-| `OMNIAGENT_FALLBACK_MODEL` | `gemini-2.5-flash-lite` | Used when the main model is rate-limited |
+| `OMNIAGENT_FALLBACK_MODEL` | `gemini-flash-lite-latest` | Used when the main model is rate-limited |
 | `OMNIAGENT_RUNS_PER_10_MIN` | `6` | Runs allowed per client per 10 minutes |
 
 ## API
